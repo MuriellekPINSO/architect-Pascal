@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 export default function Hero() {
     const sectionRef = useRef(null);
     const videoRef = useRef(null);
+    const [videoLoaded, setVideoLoaded] = useState(false);
     const [progress, setProgress] = useState(0);
     const [videoDuration, setVideoDuration] = useState(0);
 
@@ -25,17 +26,26 @@ export default function Hero() {
             }
         };
 
+        const handleCanPlayThrough = () => {
+            setVideoLoaded(true);
+        };
+
         video.addEventListener('loadedmetadata', handleLoadedMetadata);
         video.addEventListener('canplay', handleCanPlay);
+        video.addEventListener('canplaythrough', handleCanPlayThrough);
 
         // If metadata is already loaded
         if (video.readyState >= 1) {
             setVideoDuration(video.duration);
         }
+        if (video.readyState >= 4) {
+            setVideoLoaded(true);
+        }
 
         return () => {
             video.removeEventListener('loadedmetadata', handleLoadedMetadata);
             video.removeEventListener('canplay', handleCanPlay);
+            video.removeEventListener('canplaythrough', handleCanPlayThrough);
         };
     }, []);
 
@@ -95,8 +105,14 @@ export default function Hero() {
     return (
         <section id="hero" className="hero-scroll-section" ref={sectionRef}>
             <div className="hero-sticky">
+                {!videoLoaded && (
+                    <div className="hero-loading">
+                        <div className="hero-loading-spinner" />
+                        <span>Chargement...</span>
+                    </div>
+                )}
                 <video
-                    className="hero-video"
+                    className={`hero-video ${videoLoaded ? 'loaded' : ''}`}
                     ref={videoRef}
                     muted
                     playsInline
