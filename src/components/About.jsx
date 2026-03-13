@@ -30,7 +30,7 @@ export default function About() {
                     qui durent.
                 </h2>
                 <p ref={text1Ref} className={`about-text reveal reveal-delay-2 ${text1Visible ? 'visible' : ''}`}>
-                    Diplômé en Licence de l&apos;ENSTP d&apos;Abomey, Pascal Kpinso
+                    Diplômé en Licence de l&apos;ENSTP d&apos;Abomey-Calavi, Pascal Kpinso
                     fonde son atelier avec une conviction : l&apos;architecture doit être
                     ressentie avant d&apos;être vue. Entre structure brute et raffinement des détails,
                     chaque projet est une conversation entre le lieu, la lumière et ceux qui
